@@ -1,0 +1,19 @@
+RewriteEngine On
+
+# Если запрашиваемый файл или папка существуют - используем их напрямую,
+# Разрешаем прямой доступ к существующим файлам и папкам
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# API запросы направляем в app.php
+RewriteRule ^api/(.*)$ index.php [QSA,L]
+
+# Админка
+RewriteRule ^admin/?$ admin.html [L]
+
+# Корневой запрос отдаем index.html
+RewriteRule ^$ index.html [L]
+
+# Все остальные запросы (кроме API) отдаем index.html для SPA
+RewriteRule ^(?!api/).*$ index.html [L]
