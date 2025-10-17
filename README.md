@@ -47,11 +47,14 @@
    ```bash
    git clone https://github.com/Skrilum/ticket-management-system
    cd client_tracker
-Установка зависимостей
+   ```
+2. **Установка зависимостей**
 
-bash
+```
 composer install
-Настройка базы данных
+```
+
+3. **Настройка базы данных**
 
 Создайте базу данных client_tracker
 
@@ -59,7 +62,7 @@ composer install
 
 Настройте подключение в config/database.php:
 
-php
+```
 return [
     'host' => 'localhost',
     'dbname' => 'client_tracker',
@@ -67,7 +70,8 @@ return [
     'password' => 'your_password',
     'charset' => 'utf8mb4'
 ];
-Настройка веб-сервера
+```
+4. **Настройка веб-сервера**
 
 Укажите корневую директорию на public/
 
@@ -75,14 +79,16 @@ return [
 
 Для Nginx настройте обработку PHP
 
-Создание администратора
+5. **Создание администратора**
 
-bash
+```
 php scripts/generate_password.php your_password
+```
+
 Используйте сгенерированный хеш для создания администратора в базе данных.
 
-🎯 Использование
-Для клиентов
+## 🎯 Использование
+### Для клиентов
 Откройте index.html в браузере
 
 Зарегистрируйтесь или войдите в систему
@@ -91,7 +97,7 @@ php scripts/generate_password.php your_password
 
 Отслеживайте статус в личном кабинете
 
-Для администраторов
+### Для администраторов
 Откройте admin.html в браузере
 
 Войдите с учетными данными администратора
@@ -100,34 +106,34 @@ php scripts/generate_password.php your_password
 
 Используйте фильтры и сортировку для удобной работы
 
-🔧 API Endpoints
-Аутентификация
+## 🔧 API Endpoints
+### Аутентификация
 POST /api/login - вход в систему
 
 POST /api/register - регистрация
 
 POST /api/logout - выход
 
-Обращения (клиенты)
+### Обращения (клиенты)
 GET /api/tickets - список обращений пользователя
 
 POST /api/tickets - создание обращения
 
 GET /api/tickets/{id} - просмотр обращения
 
-Администраторские функции
+### Администраторские функции
 GET /api/admin/tickets - все обращения (с фильтрами)
 
 PUT /api/admin/tickets/{id} - обновление обращения
 
 GET /api/admin/tickets/{id} - детали обращения
 
-Управление тегами и статусами
+### Управление тегами и статусами
 CRUD операции для тегов (/api/admin/tags)
 
 CRUD операции для статусов (/api/admin/statuses)
 
-🔒 Безопасность
+## 🔒 Безопасность
 Хеширование паролей с помощью password_hash()
 
 Проверка прав доступа через middleware
@@ -135,3 +141,4 @@ CRUD операции для статусов (/api/admin/statuses)
 Защита от SQL-инъекций с помощью PDO prepared statements
 
 Валидация входных данных
+
